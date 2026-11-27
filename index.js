@@ -63,7 +63,7 @@ app.get("/api/persons/:id", (request, response) => {
 })
 
 app.delete("/api/persons/:id", (request, response) => {
-    const b = request.params.id
+    const b = Number(request.params.id)
     phonebook = phonebook.filter(item => item.id !== b)
     response.status(204).end()
 })

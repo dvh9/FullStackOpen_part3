@@ -90,16 +90,20 @@ app.put("/api/persons/:id", (request, response) => {
   const id = Number(request.params.id)
   const name = request.body.name
   const numb = request.body.number
-
+  const person = phonebook.find(person => person.id === id)
+  
+  if (person === undefined) {
+    return response.status(404).end()
+}
   if (!name){
     response.status(400).json('name is missing')
   } else if (!numb){
     response.status(400).json('number is missing')
-  } else if (phonebook.some(person => person.name === name)){
+  } else if (phonebook.some(person => person.name === name && person.id !== id)){
     response.status(400).json('name must be unique')
   } else {
-    const newid = {"id":Math.random(), "name":name, "number":numb}
-    phonebook.push(newid)
-    response.status(201).json(newid)
+    person.name = name
+    person.number = numb
+    response.json(person)
   }
 })

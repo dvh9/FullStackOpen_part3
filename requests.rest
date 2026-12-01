@@ -1,0 +1,38 @@
+GET https://fullstackopen-part3-iexd.onrender.com/api/persons
+
+###
+
+POST https://fullstackopen-part3-iexd.onrender.com/api/persons
+Content-Type: application/json
+
+{
+  "name": "John Smith",
+  "number": "040-123456"
+}
+
+###
+
+DELETE https://fullstackopen-part3-iexd.onrender.com/api/persons/0.346353507861198
+
+###
+GET https://fullstackopen-part3-iexd.onrender.com/api/persons
+
+###
+
+POST https://fullstackopen-part3-iexd.onrender.com/api/persons
+Content-Type: application/json
+
+{
+  "name": "Test Person",
+  "number": "123-456789"
+}
+
+###
+
+PUT https://fullstackopen-part3-iexd.onrender.com/api/persons/0.8225181299958577
+Content-Type: application/json
+
+{
+  "name": "Test Person",
+  "number": "987-654321"
+}
